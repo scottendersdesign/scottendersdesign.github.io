@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# First-time setup. Usage: ./setup.sh chat.example.com
+# First-time setup on a server of its own. Usage: ./setup.sh chat.example.com
+# On a server where Caddy already runs other sites, use ./install-shared.sh instead.
 set -euo pipefail
 cd "$(dirname "$0")"
 domain="${1:?usage: ./setup.sh chat.example.com}"
@@ -15,6 +16,9 @@ sed -e "s/__DOMAIN__/$domain/g" -e "s/__DB_PASSWORD__/$db_password/" \
     -e "s/__FORM_SECRET__/$(secret)/" homeserver.template.yaml > data/synapse/homeserver.yaml
 cp log.yaml data/synapse/log.yaml
 printf 'DOMAIN=%s\nDB_PASSWORD=%s\nSYNAPSE_VERSION=v1.167.1\n' "$domain" "$db_password" > .env
+if [[ "${SHARED:-}" == 1 ]]; then
+  echo 'COMPOSE_FILE=compose.yaml:compose.shared.yaml' >> .env
+fi
 
 docker compose run --rm --no-deps --entrypoint sh synapse -c \
   'python -m synapse.app.homeserver -c /data/homeserver.yaml --generate-keys && chown -R 991:991 /data'

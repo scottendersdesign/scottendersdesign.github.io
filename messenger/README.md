@@ -24,6 +24,21 @@ cd messenger/server
 People open the link, pick a username and password, and save their recovery key. Sign-up without
 an invite is refused.
 
+### On a server that already runs Caddy
+
+`setup.sh` needs ports 80 and 443 to itself. If Caddy already serves other sites, point the
+domain's DNS at the server and run this as root instead:
+
+```sh
+./install-shared.sh chat.example.com
+```
+
+Burrow then listens only on 127.0.0.1:8790 with capped memory, and the existing Caddy passes its
+domain through. The script backs up the Caddyfile, adds one line
+(`import /etc/caddy/sites/*.caddy`), and puts the old file back if Caddy rejects the result. If
+another project deploys its own Caddyfile, add that line there too or its next deploy will take
+Burrow offline.
+
 **Back up** `server/data` and `server/.env`. For a consistent database copy:
 `docker compose exec db pg_dump -U synapse synapse > backup.sql`. Keep `data/synapse/signing.key`
 and `homeserver.yaml` private.

@@ -1,0 +1,10 @@
+# Used by install-shared.sh: another Caddy on this machine owns ports 80 and 443.
+services:
+  db: { mem_limit: 768m }
+  synapse: { mem_limit: 1536m }
+  web:
+    mem_limit: 256m
+    ports: !override ["127.0.0.1:8790:80"]
+    environment:
+      SITE_ADDRESS: ":80"
+      TRUSTED_PROXY: private_ranges

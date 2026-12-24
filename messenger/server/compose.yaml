@@ -31,5 +31,6 @@ services:
     depends_on: [synapse]
     environment:
       DOMAIN: ${DOMAIN}
+      SITE_ADDRESS: ${DOMAIN}
     ports: ["80:80", "443:443"]
     volumes: ["./data/caddy:/data"]

@@ -1,4 +1,11 @@
-{$DOMAIN} {
+{
+	servers {
+		# Which addresses may tell us a visitor's real IP. Only the shared setup has a proxy in front.
+		trusted_proxies static {$TRUSTED_PROXY:127.0.0.1/32}
+	}
+}
+
+{$SITE_ADDRESS} {
 	encode zstd gzip
 
 	# Only the client API is public. Admin and federation endpoints are not.
