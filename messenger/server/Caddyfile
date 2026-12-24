@@ -1,0 +1,31 @@
+{$DOMAIN} {
+	encode zstd gzip
+
+	# Only the client API is public. Admin and federation endpoints are not.
+	@matrix path /_matrix/client/* /_matrix/media/*
+	handle @matrix {
+		reverse_proxy synapse:8008
+	}
+	@blocked path /_matrix/* /_synapse/*
+	handle @blocked {
+		respond 404
+	}
+	handle /.well-known/matrix/client {
+		header Access-Control-Allow-Origin *
+		header Content-Type application/json
+		respond `{"m.homeserver":{"base_url":"https://{$DOMAIN}"}}`
+	}
+	handle {
+		root * /srv
+		file_server
+		header {
+			Content-Security-Policy "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' blob:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+			Strict-Transport-Security "max-age=31536000"
+			X-Content-Type-Options nosniff
+			Referrer-Policy no-referrer
+			Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		}
+		header /index.html Cache-Control no-cache
+		header / Cache-Control no-cache
+	}
+}

@@ -1,0 +1,65 @@
+# Rendered to data/synapse/homeserver.yaml by setup.sh.
+server_name: "__DOMAIN__"
+public_baseurl: "https://__DOMAIN__/"
+pid_file: /tmp/homeserver.pid
+report_stats: false
+signing_key_path: "/data/signing.key"
+media_store_path: "/data/media"
+registration_shared_secret: "__REG_SECRET__"
+macaroon_secret_key: "__MACAROON_SECRET__"
+form_secret: "__FORM_SECRET__"
+
+listeners:
+  - port: 8008
+    type: http
+    tls: false
+    x_forwarded: true
+    bind_addresses: ["0.0.0.0"]
+    resources:
+      - names: [client]
+
+database:
+  name: psycopg2
+  args:
+    user: synapse
+    password: "__DB_PASSWORD__"
+    dbname: synapse
+    host: db
+    cp_min: 2
+    cp_max: 10
+
+# A closed island: no other Matrix servers.
+federation_domain_whitelist: []
+trusted_key_servers: []
+allow_public_rooms_over_federation: false
+
+# Invite only. No phone number, no email.
+enable_registration: true
+registration_requires_token: true
+
+# Every new private room is encrypted, whichever client creates it.
+encryption_enabled_by_default_for_room_type: all
+
+# Keep as little about people as Synapse allows.
+presence:
+  enabled: false
+user_directory:
+  enabled: false
+url_preview_enabled: false
+require_auth_for_profile_requests: true
+user_ips_max_age: 1d
+redaction_retention_period: 1d
+forgotten_room_retention_period: 1d
+enable_metrics: false
+
+max_upload_size: 200M
+
+rc_message:
+  per_second: 5
+  burst_count: 30
+rc_login:
+  address: { per_second: 0.1, burst_count: 10 }
+  account: { per_second: 0.1, burst_count: 5 }
+  failed_attempts: { per_second: 0.05, burst_count: 5 }
+
+log_config: "/data/log.yaml"

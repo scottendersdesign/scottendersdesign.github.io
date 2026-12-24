@@ -1,0 +1,1 @@
+{ "name": "Burrow", "short_name": "Burrow", "start_url": "/", "display": "standalone", "background_color": "#e9efe9", "theme_color": "#1d5a48", "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }] }
