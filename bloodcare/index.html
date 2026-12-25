@@ -74,7 +74,7 @@ dialog::backdrop{background:#1118}
 </style>
 </head>
 <body>
-<div class="demo">Demo only. Every person, organization, sample and price here is made up. Don't enter real health information.</div>
+<div class="demo">Demo only. Blood Care is a concept brand and isn't connected to any real blood center. Every person, organization, sample and price here is made up. Don't enter real health information.</div>
 <header><div class="band nav"><div class="in bar"><div class="brand"><img src="logo.svg" alt="Blood Care"></div><nav class="tabs" id="tabs" aria-label="View as"></nav></div></div>
 <div class="band top"><div class="in">
   <h1>Give blood. Get paid. See where it goes.</h1>
@@ -106,10 +106,10 @@ dialog::backdrop{background:#1118}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const usd=n=>'$'+n;
-// Illustrative prices: [provider, partner, platform]
+// Illustrative prices: [giver, partner, platform]
 const KIND={
-  transfusion:{name:'Whole blood for transfusion',split:[100,210,30],partner:'Blood center',stages:['Booked','Collected','Tested','Available','Ordered','Delivered']},
-  research:{name:'Leftover test sample for research',split:[45,55,20],partner:'Lab',stages:['Offered','Received','Checked','Listed','Ordered','Delivered']}
+  transfusion:{name:'Whole blood for transfusion',who:'Donor',split:[100,210,30],partner:'Blood center',stages:['Booked','Collected','Tested','Available','Ordered','Delivered']},
+  research:{name:'Leftover test sample for research',who:'Contributor',split:[45,55,20],partner:'Lab',stages:['Offered','Received','Checked','Listed','Ordered','Delivered']}
 };
 const ACT={transfusion:{0:'Record collection',1:'Passed all tests',2:'Label and make available',4:'Mark delivered'},research:{0:'Confirm sample received',1:'Passed quality check',2:'Remove identity and list',4:'Mark delivered'}};
 const GROUPS=['O+','O-','A+','A-','B+','B-','AB+','AB-'];
@@ -136,12 +136,12 @@ const canStop=i=>!i.end&&i.stage<4;
 const status=i=>i.end||KIND[i.kind].stages[i.stage];
 const say=t=>{$('#say').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('#say').textContent='',4500)};
 const title=i=>i.kind==='transfusion'?`Whole blood, ${i.group}`:`${i.sample}, ${i.group}`;
-const split=k=>{const p=KIND[k].split,t=p.reduce((a,b)=>a+b);return `<div><div class="split" aria-hidden="true">${p.map(n=>`<i style="width:${n/t*100}%">${usd(n)}</i>`).join('')}</div><div class="keys">Provider ${usd(p[0])}, ${KIND[k].partner.toLowerCase()} ${usd(p[1])}, platform ${usd(p[2])}</div></div>`};
+const split=k=>{const p=KIND[k].split,t=p.reduce((a,b)=>a+b);return `<div><div class="split" aria-hidden="true">${p.map(n=>`<i style="width:${n/t*100}%">${usd(n)}</i>`).join('')}</div><div class="keys">${KIND[k].who} ${usd(p[0])}, ${KIND[k].partner.toLowerCase()} ${usd(p[1])}, platform ${usd(p[2])}</div></div>`};
 const track=i=>`<button data-track="${i.id}" aria-label="Follow ${i.id}">Follow</button>`;
 
 function trace(){
   const i=find(S.sel)||S.items[0],k=KIND[i.kind];
-  $('#trace').innerHTML=`<div><h3>${esc(title(i))} <span style="font:400 16px Atkinson Hyperlegible Next,sans-serif">${i.id}</span></h3><span>${i.end?i.end+'. ':''}${paid(i)?`Provider paid ${usd(k.split[0])}`:i.end?'No payment due':`Provider will be paid ${usd(k.split[0])}`}</span></div>
+  $('#trace').innerHTML=`<div><h3>${esc(title(i))} <span style="font:400 16px Atkinson Hyperlegible Next,sans-serif">${i.id}</span></h3><span>${i.end?i.end+'. ':''}${paid(i)?`${k.who} paid ${usd(k.split[0])}`:i.end?'No payment due':`${k.who} will be paid ${usd(k.split[0])}`}</span></div>
   <ol class="tube">${k.stages.map((s,n)=>`<li class="${n<=i.stage?'on':''} ${n===i.stage?'now':''}"${n===i.stage?' aria-current="step"':''}>${s}</li>`).join('')}</ol>`;
 }
 function provider(){
@@ -152,7 +152,7 @@ function provider(){
     <label class="opt"><input type="radio" name="kind" value="research"><div>To research<span>Offer what's left from a lab test. ${usd(45)}, paid when it's delivered to a buyer.</span></div></label>
   </fieldset><div class="stackv" id="more">${more('transfusion')}</div><button class="go">Book donation</button></form>
   <section><div class="row"><h2>Your contributions</h2><div><span class="big">${usd(earned)}</span> <span class="sub">earned</span></div></div>
-  <p class="sub" style="margin:8px 0 20px">Signed in as Maya, a sample provider</p>
+  <p class="sub" style="margin:8px 0 20px">Signed in as Maya, a sample donor</p>
   ${mine.map(i=>`<article class="item"><div class="row"><div><h3>${esc(title(i))}</h3><div class="sub">${i.id}, ${esc(i.at)}${i.date?', '+esc(i.date):''}</div></div><b>${status(i)}</b></div>
   ${i.use?`<p>Going to: ${esc(i.use)}</p>`:''}${i.end==='Not used'?'<p>This couldn\'t be used. The partner will contact you privately about what that means.</p>':''}${split(i.kind)}
   <div class="row"><span>${paid(i)?`Paid ${usd(KIND[i.kind].split[0])}`:i.end?'No payment':'Payment pending'}</span><div class="seg">${canStop(i)?`<button data-stop="${i.id}">${i.stage?'Withdraw':'Cancel'}</button>`:''}${track(i)}</div></div></article>`).join('')}</section></div>`;
@@ -172,7 +172,7 @@ function partner(){
   return `<h2>Work waiting for you</h2><p class="sub" style="margin:8px 0 20px">Blood centers handle transfusion units. Labs handle research samples. This demo shows both queues together.</p>
   ${q.map(i=>`<article class="item"><div class="row"><div><h3>${esc(title(i))}</h3><div class="sub">${i.id}, ${esc(i.at)}</div></div><b>${status(i)}</b></div>
   ${i.stage===1?`<p>${i.kind==='transfusion'?'Confirm the blood group and complete all required infectious disease tests.':'Check volume, storage and labeling, and confirm consent.'}</p>`:''}${i.use?`<p>Ordered for: ${esc(i.use)}</p>`:''}
-  <div class="seg"><button class="go" data-next="${i.id}">${ACT[i.kind][i.stage]}</button>${i.stage===1?`<button data-fail="${i.id}">Can't be used</button>`:''}${track(i)}</div></article>`).join('')||'<p>Nothing is waiting. Offer blood as a provider or place an order as a buyer to add work here.</p>'}`;
+  <div class="seg"><button class="go" data-next="${i.id}">${ACT[i.kind][i.stage]}</button>${i.stage===1?`<button data-fail="${i.id}">Can't be used</button>`:''}${track(i)}</div></article>`).join('')||'<p>Nothing is waiting. Offer blood as a donor or place an order as a buyer to add work here.</p>'}`;
 }
 function buyer(){
   const k=S.buyer,mine=S.items.filter(i=>i.kind===k&&!i.end),list=mine.filter(i=>i.stage===3&&(!filter||i.group===filter)),ord=mine.filter(i=>i.stage>3);
@@ -184,14 +184,14 @@ function buyer(){
   <section><h3 style="margin-bottom:14px">Your orders</h3>${ord.map(i=>`<article class="item"><div class="row"><div><b>${esc(title(i))}</b><div class="sub">${i.id}${i.use?', '+esc(i.use):''}</div></div><b>${status(i)}</b></div><div>${track(i)}</div></article>`).join('')||'<p>No orders yet.</p>'}</section></div>`;
 }
 function draw(){
-  $('#tabs').innerHTML=[['provider','Provider'],['partner','Blood center and lab'],['buyer','Buyer']].map(([r,n])=>`<button data-role="${r}" aria-pressed="${S.role===r}">${n}</button>`).join('');
+  $('#tabs').innerHTML=[['provider','Donor'],['partner','Blood center and lab'],['buyer','Buyer']].map(([r,n])=>`<button data-role="${r}" aria-pressed="${S.role===r}">${n}</button>`).join('');
   trace();$('#view').innerHTML={provider,partner,buyer}[S.role]();save();
 }
 function order(i){
   const t=i.kind==='transfusion';
-  $('#dlg').innerHTML=`<form id="of" data-id="${i.id}"><h2 id="dt">Order ${esc(title(i))}</h2><p>${usd(price(i))} total. ${usd(KIND[i.kind].split[0])} of this ${t?'covers what the donor was paid':'goes to the provider'}.</p>
+  $('#dlg').innerHTML=`<form id="of" data-id="${i.id}"><h2 id="dt">Order ${esc(title(i))}</h2><p>${usd(price(i))} total. ${usd(KIND[i.kind].split[0])} of this ${t?'covers what the donor was paid':'goes to the contributor'}.</p>
   ${t?`<label>Department<input name="use" id="use" value="Hospital transfusion service" maxlength="80" required></label><label class="opt"><input type="checkbox" required><div>We are a licensed facility<span>Our transfusion service will confirm the match before use, and we accept paid-donor units.</span></div></label>`
-  :`<label>What is the study about?<input name="use" id="use" maxlength="80" placeholder="Earlier detection of anemia" required></label><label>Ethics approval or exemption number<input name="irb" id="irb" maxlength="40" placeholder="DEMO-1234" required></label><label class="opt"><input type="checkbox" required><div>Research only<span>We won't use this in a person or try to identify the provider.</span></div></label>`}
+  :`<label>What is the study about?<input name="use" id="use" maxlength="80" placeholder="Earlier detection of anemia" required></label><label>Ethics approval or exemption number<input name="irb" id="irb" maxlength="40" placeholder="DEMO-1234" required></label><label class="opt"><input type="checkbox" required><div>Research only<span>We won't use this in a person or try to identify the contributor.</span></div></label>`}
   <div class="seg"><button class="go">Place order</button><button type="button" data-close>Cancel</button></div></form>`;
   $('#dlg').showModal();
 }
@@ -200,7 +200,7 @@ document.addEventListener('click',e=>{
   if(d.role){S.role=d.role;draw();$(`[data-role=${d.role}]`).focus()}
   else if(d.buyer){S.buyer=d.buyer;draw();$(`[data-buyer=${d.buyer}]`).focus()}
   else if(d.track){S.sel=d.track;trace();save();$('#trace').scrollIntoView({block:'center'})}
-  else if(d.next){const i=find(d.next);if(i.end||!ACT[i.kind][i.stage])return;const was=paid(i);i.stage++;S.sel=i.id;draw();say(`${i.id}: ${status(i)}${!was&&paid(i)?`. Provider paid ${usd(KIND[i.kind].split[0])}`:''}`)}
+  else if(d.next){const i=find(d.next);if(i.end||!ACT[i.kind][i.stage])return;const was=paid(i);i.stage++;S.sel=i.id;draw();say(`${i.id}: ${status(i)}${!was&&paid(i)?`. ${KIND[i.kind].who} paid ${usd(KIND[i.kind].split[0])}`:''}`)}
   else if(d.fail){const i=find(d.fail);i.end='Not used';S.sel=i.id;draw();say(`${i.id} won't be used${paid(i)?'. The donor keeps their payment':''}`)}
   else if(d.stop){const i=find(d.stop);if(!canStop(i))return;i.end=i.stage?'Withdrawn':'Canceled';S.sel=i.id;draw();say(`${i.id}: ${i.end}`)}
   else if(d.order)order(find(d.order));
