@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Throughline prototype</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ibarra+Real+Nova:wght@500;600&family=Rubik:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0a0d);--ink:light-dark(#2a0a10,#fbe9ea);--soft:light-dark(#fbe6e6,#34131a);--mute:light-dark(#70434b,#d3a9af);--line:light-dark(#dfb9bd,#63303a);--red:light-dark(#a01226,#ff8d98);--btn:light-dark(#a01226,#c4243b);--field:light-dark(#8c0f21,#5a0a17);--straw:#f4c64f}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Ibarra Real Nova",Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:30px}h3{font-size:22px}
+p{margin:0;max-width:68ch}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.top{background:var(--field);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:32px}
+.brand{font:600 26px "Ibarra Real Nova",Georgia,serif}
+.demo{background:var(--straw);color:#2a0a10;padding:10px max(5vw,16px);font-size:14px}
+.tabs,.seg{display:flex;flex-wrap:wrap;gap:6px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 18px;border-radius:22px;border:1px solid currentColor;background:none;cursor:pointer}
+button.go{background:var(--btn);border-color:var(--btn);color:#fff}
+.tabs button{color:#fff}.tabs [aria-pressed=true]{background:#fff;color:#8c0f21;border-color:#fff}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--straw);outline-offset:2px}
+.top p{margin-top:12px}
+.trace{margin-top:36px}
+.trace>div:first-child{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between}
+ol.tube{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.tube li{position:relative;padding-top:42px;font-size:15px;text-align:center;color:#f3c9ce}
+.tube li::before{content:"";position:absolute;top:8px;left:0;right:0;height:14px;background:#0003;border-block:1px solid #ffffff59}
+.tube li:first-child::before{border-radius:9px 0 0 9px;border-left:1px solid #ffffff59}.tube li:last-child::before{border-radius:0 9px 9px 0;border-right:1px solid #ffffff59}
+.tube .on::before{background:#ff5367}
+.tube li::after{content:"";position:absolute;top:0;left:calc(50% - 15px);width:30px;height:30px;border-radius:50%;background:#6b0a18;border:3px solid #ffffff80}
+.tube .on::after{background:#ff5367;border-color:#fff}.tube .now::after{background:var(--straw)}
+.tube .on{color:#fff}.tube .now{font-weight:500}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,60px);align-items:start}
+form,.stackv{display:grid;gap:18px}
+label,legend{font-weight:500}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+input:not([type=checkbox]):not([type=radio]),select,textarea{display:block;width:100%;min-height:46px;margin-top:6px;padding:9px 12px;border:1px solid var(--mute);border-radius:8px;background:var(--bg);font-weight:400}
+.opt{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:14px;border-radius:10px;background:var(--soft);cursor:pointer}
+.opt:has([type=radio]:checked){outline:2px solid var(--red)}
+.opt span{display:block;font-weight:400;color:var(--mute);font-size:15px}
+.opt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--btn)}
+.sub{color:var(--mute);font-size:15px}
+.item{padding:20px 0;border-top:1px solid var(--line);display:grid;gap:12px}
+.item:last-child{border-bottom:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center}
+.big{font:600 44px/1 "Ibarra Real Nova",Georgia,serif;color:var(--red)}
+.split{display:flex;height:34px;border-radius:6px;overflow:hidden;font-size:14px;font-weight:500}
+.split i{font-style:normal;display:grid;place-items:center;overflow:hidden}
+.split i:nth-child(1){background:var(--btn);color:#fff}.split i:nth-child(2){background:var(--straw);color:#2a0a10}.split i:nth-child(3){background:light-dark(#dba9b0,#8d5560);color:light-dark(#2a0a10,#fff)}
+.keys{font-size:14px;color:var(--mute);margin-top:5px}
+.warn{background:var(--straw);color:#2a0a10;padding:3px 10px;border-radius:5px;font-size:14px;font-weight:500}
+.tools{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:22px 0}
+.tools label{flex:0 1 200px}
+.rules{background:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,60px)}
+.two ul{padding-left:20px;margin:14px 0 0}.two li{margin-bottom:10px;max-width:62ch}
+dialog{width:min(560px,calc(100vw - 32px));border:0;border-radius:14px;padding:26px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#2a0a10b0}
+#say{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:10px}
+#say:empty{display:none}
+@media(max-width:820px){.cols,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){ol.tube{grid-template-columns:minmax(0,1fr)}.tube li,.tube li:first-child{padding:3px 0 19px 46px;text-align:left}.tube li::before,.tube li:first-child::before,.tube li:last-child::before{top:0;bottom:0;left:8px;right:auto;width:14px;height:auto;border:0;border-radius:0}.tube li::after{left:0}}
+</style>
+</head>
+<body>
+<div class="demo">Demo only. Every person, organization, sample and price here is made up. Don't enter real health information.</div>
+<header class="band top"><div class="in">
+  <div class="bar"><div class="brand">Throughline</div><nav class="tabs" id="tabs" aria-label="View as"></nav></div>
+  <h1>Your blood has a price. You should get a share.</h1>
+  <p>Follow one contribution from the person who gave it, through testing, to whoever receives it.</p>
+  <section class="trace" id="trace" aria-live="polite"></section>
+</div></header>
+<main class="band"><div class="in" id="view"></div></main>
+<section class="band rules"><div class="in two">
+  <div><h2>Rules built into this demo</h2><ul>
+    <li><b>Two routes that never mix.</b> Hospitals can order only new donations collected for transfusion. Researchers can order only research samples.</li>
+    <li><b>Donation pay doesn't depend on test results.</b> It's paid at collection, so no one loses money by being honest about their health.</li>
+    <li><b>Paid donations say so.</b> Every transfusion unit carries a paid-donor label.</li>
+    <li><b>Buyers never see names.</b> They see a code, a blood group and a sample type.</li>
+    <li><b>Prices are fixed by type.</b> They don't rise with urgency, scarcity or someone's diagnosis.</li>
+  </ul></div>
+  <div><h2>Questions to answer before launch</h2><ul>
+    <li>Will licensed blood centers and hospitals accept paid whole-blood donations? Many hospitals avoid them today.</li>
+    <li>Which licenses and registrations would each partner, and this company, need?</li>
+    <li>Who has rights to a leftover test sample: the patient, the lab or the clinic?</li>
+    <li>How much can people be paid before it pressures them to take part?</li>
+    <li>What privacy permission is needed when health information is part of a sale?</li>
+    <li>How will payments be taxed, and could they affect benefits?</li>
+  </ul><button id="reset" style="margin-top:12px">Reset demo</button></div>
+</div></section>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="say" role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const usd=n=>'$'+n;
+// Illustrative prices: [provider, partner, platform]
+const KIND={
+  transfusion:{name:'Whole blood for transfusion',split:[100,210,30],partner:'Blood center',stages:['Booked','Collected','Tested','Available','Ordered','Delivered']},
+  research:{name:'Leftover test sample for research',split:[45,55,20],partner:'Lab',stages:['Offered','Received','Checked','Listed','Ordered','Delivered']}
+};
+const ACT={transfusion:{0:'Record collection',1:'Passed all tests',2:'Label and make available',4:'Mark delivered'},research:{0:'Confirm sample received',1:'Passed quality check',2:'Remove identity and list',4:'Mark delivered'}};
+const GROUPS=['O+','O-','A+','A-','B+','B-','AB+','AB-'];
+const seed=()=>({role:'provider',buyer:'transfusion',sel:'T-2041',next:2050,items:[
+  {id:'T-2041',kind:'transfusion',group:'O+',stage:3,own:true,at:'Eastbank Blood Center'},
+  {id:'R-2038',kind:'research',group:'O+',stage:5,own:true,at:'Fairmont Lab',sample:'Serum'},
+  {id:'T-2044',kind:'transfusion',group:'A-',stage:1,at:'Eastbank Blood Center'},
+  {id:'T-2045',kind:'transfusion',group:'B+',stage:3,at:'Eastbank Blood Center'},
+  {id:'T-2046',kind:'transfusion',group:'O-',stage:4,at:'Eastbank Blood Center',use:'Hospital transfusion service'},
+  {id:'R-2047',kind:'research',group:'A+',stage:3,at:'Fairmont Lab',sample:'Plasma'},
+  {id:'R-2048',kind:'research',group:'AB+',stage:0,at:'Fairmont Lab',sample:'Serum'},
+  {id:'R-2049',kind:'research',group:'O-',stage:3,at:'Fairmont Lab',sample:'Whole blood'}
+]});
+const KEY='throughline-demo-1';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
+if(!S?.items)S=seed();
+let filter='',timer;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const find=id=>S.items.find(i=>i.id===id);
+const price=i=>KIND[i.kind].split.reduce((a,b)=>a+b);
+// Donation pay is due at collection whatever the results; research share is due on delivery.
+const paid=i=>i.kind==='transfusion'?i.stage>=1:i.stage===5;
+const canStop=i=>!i.end&&i.stage<4;
+const status=i=>i.end||KIND[i.kind].stages[i.stage];
+const say=t=>{$('#say').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('#say').textContent='',4500)};
+const title=i=>i.kind==='transfusion'?`Whole blood, ${i.group}`:`${i.sample}, ${i.group}`;
+const split=k=>{const p=KIND[k].split,t=p.reduce((a,b)=>a+b);return `<div><div class="split" aria-hidden="true">${p.map(n=>`<i style="width:${n/t*100}%">${usd(n)}</i>`).join('')}</div><div class="keys">Provider ${usd(p[0])}, ${KIND[k].partner.toLowerCase()} ${usd(p[1])}, platform ${usd(p[2])}</div></div>`};
+const track=i=>`<button data-track="${i.id}" aria-label="Follow ${i.id}">Follow</button>`;
+
+function trace(){
+  const i=find(S.sel)||S.items[0],k=KIND[i.kind];
+  $('#trace').innerHTML=`<div><h3>${esc(title(i))} <span style="font:400 16px Rubik,sans-serif">${i.id}</span></h3><span>${i.end?i.end+'. ':''}${paid(i)?`Provider paid ${usd(k.split[0])}`:i.end?'No payment due':`Provider will be paid ${usd(k.split[0])}`}</span></div>
+  <ol class="tube">${k.stages.map((s,n)=>`<li class="${n<=i.stage?'on':''} ${n===i.stage?'now':''}"${n===i.stage?' aria-current="step"':''}>${s}</li>`).join('')}</ol>`;
+}
+function provider(){
+  const mine=S.items.filter(i=>i.own),earned=mine.filter(paid).reduce((a,i)=>a+KIND[i.kind].split[0],0);
+  return `<div class="cols"><form id="offer"><h2>Offer blood</h2>
+  <fieldset><legend>Where should it go?</legend>
+    <label class="opt"><input type="radio" name="kind" value="transfusion" checked><div>To a patient, by transfusion<span>Book a new donation at a licensed blood center. ${usd(100)}, paid at collection.</span></div></label>
+    <label class="opt"><input type="radio" name="kind" value="research"><div>To research<span>Offer what's left from a lab test. ${usd(45)}, paid when it's delivered to a buyer.</span></div></label>
+  </fieldset><div class="stackv" id="more">${more('transfusion')}</div><button class="go">Book donation</button></form>
+  <section><div class="row"><h2>Your contributions</h2><div><span class="big">${usd(earned)}</span> <span class="sub">earned</span></div></div>
+  <p class="sub" style="margin:8px 0 20px">Signed in as Maya, a sample provider</p>
+  ${mine.map(i=>`<article class="item"><div class="row"><div><h3>${esc(title(i))}</h3><div class="sub">${i.id}, ${esc(i.at)}${i.date?', '+esc(i.date):''}</div></div><b>${status(i)}</b></div>
+  ${i.use?`<p>Going to: ${esc(i.use)}</p>`:''}${i.end==='Not used'?'<p>This couldn\'t be used. The partner will contact you privately about what that means.</p>':''}${split(i.kind)}
+  <div class="row"><span>${paid(i)?`Paid ${usd(KIND[i.kind].split[0])}`:i.end?'No payment':'Payment pending'}</span><div class="seg">${canStop(i)?`<button data-stop="${i.id}">${i.stage?'Withdraw':'Cancel'}</button>`:''}${track(i)}</div></div></article>`).join('')}</section></div>`;
+}
+const more=k=>k==='transfusion'?`
+  <label>Blood center<select name="at"><option>Eastbank Blood Center</option><option>Hillcrest Blood Center</option></select></label>
+  <label>Appointment date<input type="date" name="date" min="${today()}" required></label>
+  <p class="sub">The center confirms that you can donate, in person and in private. Leftover test blood can't be used for transfusion.</p>
+  <label class="opt"><input type="checkbox" name="c1" required><div>I agree to donate and be tested<span>My unit will be labeled as coming from a paid donor.</span></div></label>`:`
+  <label>Sample<select name="sample"><option>Serum</option><option>Plasma</option><option>Whole blood</option></select></label>
+  <label class="opt"><input type="checkbox" name="c1" required><div>I agree to research use<span>My name is removed before a buyer sees the sample.</span></div></label>
+  <label class="opt"><input type="checkbox" name="c2" required><div>I agree to commercial use<span>A buyer may make money from what it learns.</span></div></label>
+  <p class="sub">You can withdraw until a buyer orders the sample.</p>`;
+function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function partner(){
+  const q=S.items.filter(i=>!i.end&&ACT[i.kind][i.stage]);
+  return `<h2>Work waiting for you</h2><p class="sub" style="margin:8px 0 20px">Blood centers handle transfusion units. Labs handle research samples. This demo shows both queues together.</p>
+  ${q.map(i=>`<article class="item"><div class="row"><div><h3>${esc(title(i))}</h3><div class="sub">${i.id}, ${esc(i.at)}</div></div><b>${status(i)}</b></div>
+  ${i.stage===1?`<p>${i.kind==='transfusion'?'Confirm the blood group and complete all required infectious disease tests.':'Check volume, storage and labeling, and confirm consent.'}</p>`:''}${i.use?`<p>Ordered for: ${esc(i.use)}</p>`:''}
+  <div class="seg"><button class="go" data-next="${i.id}">${ACT[i.kind][i.stage]}</button>${i.stage===1?`<button data-fail="${i.id}">Can't be used</button>`:''}${track(i)}</div></article>`).join('')||'<p>Nothing is waiting. Offer blood as a provider or place an order as a buyer to add work here.</p>'}`;
+}
+function buyer(){
+  const k=S.buyer,mine=S.items.filter(i=>i.kind===k&&!i.end),list=mine.filter(i=>i.stage===3&&(!filter||i.group===filter)),ord=mine.filter(i=>i.stage>3);
+  return `<div class="row"><h2>${k==='transfusion'?'Units for transfusion':'Samples for research'}</h2><div class="seg" aria-label="Buyer type"><button data-buyer="transfusion" aria-pressed="${k==='transfusion'}">Hospital</button><button data-buyer="research" aria-pressed="${k==='research'}">Researcher</button></div></div>
+  <div class="tools"><label>Blood group<select id="group"><option value="">All groups</option>${GROUPS.map(g=>`<option ${g===filter?'selected':''}>${g}</option>`).join('')}</select></label></div>
+  <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))"><section><h3 style="margin-bottom:14px">Available now</h3>
+  ${list.map(i=>`<article class="item"><div class="row"><div><h3>${esc(title(i))}</h3><div class="sub">${i.id}, ${esc(i.at)}</div></div><span class="big" style="font-size:34px">${usd(price(i))}</span></div>${split(k)}
+  <div class="row"><span class="warn">${k==='transfusion'?'Paid donor':'Not for transfusion'}</span><div class="seg">${track(i)}<button class="go" data-order="${i.id}">Order</button></div></div></article>`).join('')||'<p>Nothing matches right now. Try all groups, or list more from the partner view.</p>'}</section>
+  <section><h3 style="margin-bottom:14px">Your orders</h3>${ord.map(i=>`<article class="item"><div class="row"><div><b>${esc(title(i))}</b><div class="sub">${i.id}${i.use?', '+esc(i.use):''}</div></div><b>${status(i)}</b></div><div>${track(i)}</div></article>`).join('')||'<p>No orders yet.</p>'}</section></div>`;
+}
+function draw(){
+  $('#tabs').innerHTML=[['provider','Provider'],['partner','Blood center and lab'],['buyer','Buyer']].map(([r,n])=>`<button data-role="${r}" aria-pressed="${S.role===r}">${n}</button>`).join('');
+  trace();$('#view').innerHTML={provider,partner,buyer}[S.role]();save();
+}
+function order(i){
+  const t=i.kind==='transfusion';
+  $('#dlg').innerHTML=`<form id="of" data-id="${i.id}"><h2 id="dt">Order ${esc(title(i))}</h2><p>${usd(price(i))} total. ${usd(KIND[i.kind].split[0])} of this ${t?'covers what the donor was paid':'goes to the provider'}.</p>
+  ${t?`<label>Department<input name="use" id="use" value="Hospital transfusion service" maxlength="80" required></label><label class="opt"><input type="checkbox" required><div>We are a licensed facility<span>Our transfusion service will confirm the match before use, and we accept paid-donor units.</span></div></label>`
+  :`<label>What is the study about?<input name="use" id="use" maxlength="80" placeholder="Earlier detection of anemia" required></label><label>Ethics approval or exemption number<input name="irb" id="irb" maxlength="40" placeholder="DEMO-1234" required></label><label class="opt"><input type="checkbox" required><div>Research only<span>We won't use this in a person or try to identify the provider.</span></div></label>`}
+  <div class="seg"><button class="go">Place order</button><button type="button" data-close>Cancel</button></div></form>`;
+  $('#dlg').showModal();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.role){S.role=d.role;draw();$(`[data-role=${d.role}]`).focus()}
+  else if(d.buyer){S.buyer=d.buyer;draw();$(`[data-buyer=${d.buyer}]`).focus()}
+  else if(d.track){S.sel=d.track;trace();save();$('#trace').scrollIntoView({block:'center'})}
+  else if(d.next){const i=find(d.next);if(i.end||!ACT[i.kind][i.stage])return;const was=paid(i);i.stage++;S.sel=i.id;draw();say(`${i.id}: ${status(i)}${!was&&paid(i)?`. Provider paid ${usd(KIND[i.kind].split[0])}`:''}`)}
+  else if(d.fail){const i=find(d.fail);i.end='Not used';S.sel=i.id;draw();say(`${i.id} won't be used${paid(i)?'. The donor keeps their payment':''}`)}
+  else if(d.stop){const i=find(d.stop);if(!canStop(i))return;i.end=i.stage?'Withdrawn':'Canceled';S.sel=i.id;draw();say(`${i.id}: ${i.end}`)}
+  else if(d.order)order(find(d.order));
+  else if('close' in d)$('#dlg').close();
+  else if(b.id==='reset'){S=seed();filter='';draw();scrollTo(0,0);say('Demo reset')}
+});
+document.addEventListener('change',e=>{
+  if(e.target.name==='kind'){$('#more').innerHTML=more(e.target.value);$('#offer .go').textContent=e.target.value==='research'?'Offer sample':'Book donation'}
+  if(e.target.id==='group'){filter=e.target.value;draw();$('#group').focus()}
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();const f=new FormData(e.target);
+  if(e.target.id==='offer'){
+    const kind=f.get('kind'),i={id:(kind==='research'?'R-':'T-')+S.next++,kind,group:'O+',stage:0,own:true,at:f.get('at')||'Fairmont Lab'};
+    if(kind==='research')i.sample=f.get('sample');else i.date=f.get('date');
+    S.items.unshift(i);S.sel=i.id;draw();say(`${i.id} ${kind==='research'?'offered':'booked'}. Continue in the blood center and lab view.`);
+  }else{
+    const i=find(e.target.dataset.id),use=f.get('use').trim();
+    if(!use||(f.has('irb')&&!f.get('irb').trim()))return say('Fill in every field to place the order.');
+    // The route check is enforced here as well as in the listings.
+    if(i.kind!==S.buyer||i.stage!==3||i.end)return;
+    i.use=use;i.stage=4;S.sel=i.id;$('#dlg').close();draw();say(`${i.id} ordered. Deliver it from the blood center and lab view.`);
+  }
+});
+draw();
+}
+</script>
+</body>
+</html>
