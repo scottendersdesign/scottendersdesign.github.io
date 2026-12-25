@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Blood Care prototype</title>
+<title>Blood Link prototype</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,8 +74,8 @@ dialog::backdrop{background:#1118}
 </style>
 </head>
 <body>
-<div class="demo">Demo only. Blood Care is a concept brand and isn't connected to any real blood center. Every person, organization, sample and price here is made up. Don't enter real health information.</div>
-<header><div class="band nav"><div class="in bar"><div class="brand"><img src="logo.svg" alt="Blood Care"></div><nav class="tabs" id="tabs" aria-label="View as"></nav></div></div>
+<div class="demo">Demo only. Blood Link is a concept brand and isn't connected to any real company, app or blood center. Every person, organization, sample and price here is made up. Don't enter real health information.</div>
+<header><div class="band nav"><div class="in bar"><div class="brand"><img src="logo.svg" alt="Blood Link"></div><nav class="tabs" id="tabs" aria-label="View as"></nav></div></div>
 <div class="band top"><div class="in">
   <h1>Give blood. Get paid. See where it goes.</h1>
   <p>Follow one contribution from the person who gave it, through testing, to whoever receives it.</p>
@@ -123,7 +123,7 @@ const seed=()=>({role:'provider',buyer:'transfusion',sel:'T-2041',next:2050,item
   {id:'R-2048',kind:'research',group:'AB+',stage:0,at:'Fairmont Lab',sample:'Serum'},
   {id:'R-2049',kind:'research',group:'O-',stage:3,at:'Fairmont Lab',sample:'Whole blood'}
 ]});
-const KEY='bloodcare-demo-1';
+const KEY='bloodlink-demo-1';
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
 if(!S?.items)S=seed();
 let filter='',timer;
