@@ -5,69 +5,68 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Throughline prototype</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Ibarra+Real+Nova:wght@500;600&family=Rubik:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0a0d);--ink:light-dark(#2a0a10,#fbe9ea);--soft:light-dark(#fbe6e6,#34131a);--mute:light-dark(#70434b,#d3a9af);--line:light-dark(#dfb9bd,#63303a);--red:light-dark(#a01226,#ff8d98);--btn:light-dark(#a01226,#c4243b);--field:light-dark(#8c0f21,#5a0a17);--straw:#f4c64f}
+:root{color-scheme:light;--bg:#fff;--ink:#111;--soft:#eef6fa;--line:#cfdee6;--edge:#6b7f8a;--btn:#a5d8ee;--deep:#0b6592}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Ibarra Real Nova",Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
-h1{font-size:clamp(32px,5vw,50px)}h2{font-size:30px}h3{font-size:22px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible Next",Verdana,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Atkinson Hyperlegible Next",Verdana,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,48px);letter-spacing:-.02em}h2{font-size:28px;letter-spacing:-.01em}h3{font-size:20px}
 p{margin:0;max-width:68ch}
 .band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
 .in{max-width:1240px;margin:auto}
-.top{background:var(--field);color:#fff}
-.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:32px}
-.brand{font:600 26px "Ibarra Real Nova",Georgia,serif}
-.demo{background:var(--straw);color:#2a0a10;padding:10px max(5vw,16px);font-size:14px}
+.nav{padding-block:16px}.top{background:var(--soft)}
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.brand img{display:block;height:44px}
+.demo{border-bottom:1px solid var(--line);padding:10px max(5vw,16px);font-size:14px}
 .tabs,.seg{display:flex;flex-wrap:wrap;gap:6px}
 button,input,select,textarea{font:inherit;color:inherit}
-button{min-height:44px;padding:8px 18px;border-radius:22px;border:1px solid currentColor;background:none;cursor:pointer}
-button.go{background:var(--btn);border-color:var(--btn);color:#fff}
-.tabs button{color:#fff}.tabs [aria-pressed=true]{background:#fff;color:#8c0f21;border-color:#fff}
-.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button{min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--edge);background:none;cursor:pointer}
+button.go{background:var(--btn);border-color:var(--btn);font-weight:500}button:hover{border-color:var(--ink)}
+.tabs [aria-pressed=true],.seg [aria-pressed=true]{background:var(--btn);border-color:var(--btn);font-weight:500}
 button:disabled{opacity:.5;cursor:default}
-:focus-visible{outline:3px solid var(--straw);outline-offset:2px}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
 .top p{margin-top:12px}
 .trace{margin-top:36px}
 .trace>div:first-child{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between}
 ol.tube{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
-.tube li{position:relative;padding-top:42px;font-size:15px;text-align:center;color:#f3c9ce}
-.tube li::before{content:"";position:absolute;top:8px;left:0;right:0;height:14px;background:#0003;border-block:1px solid #ffffff59}
-.tube li:first-child::before{border-radius:9px 0 0 9px;border-left:1px solid #ffffff59}.tube li:last-child::before{border-radius:0 9px 9px 0;border-right:1px solid #ffffff59}
-.tube .on::before{background:#ff5367}
-.tube li::after{content:"";position:absolute;top:0;left:calc(50% - 15px);width:30px;height:30px;border-radius:50%;background:#6b0a18;border:3px solid #ffffff80}
-.tube .on::after{background:#ff5367;border-color:#fff}.tube .now::after{background:var(--straw)}
-.tube .on{color:#fff}.tube .now{font-weight:500}
+.tube li{position:relative;padding-top:42px;font-size:15px;text-align:center}
+.tube li::before{content:"";position:absolute;top:8px;left:0;right:0;height:14px;background:#fff;border-block:1px solid var(--edge)}
+.tube li:first-child::before{border-radius:9px 0 0 9px;border-left:1px solid var(--edge)}.tube li:last-child::before{border-radius:0 9px 9px 0;border-right:1px solid var(--edge)}
+.tube .on::before{background:var(--btn)}
+.tube li::after{content:"";position:absolute;top:0;left:calc(50% - 15px);width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--edge)}
+.tube .on::after{background:var(--btn);border-color:var(--deep)}.tube .now::after{background:var(--deep)}
+.tube .now{font-weight:600}
 .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,60px);align-items:start}
 form,.stackv{display:grid;gap:18px}
 label,legend{font-weight:500}
 fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
-input:not([type=checkbox]):not([type=radio]),select,textarea{display:block;width:100%;min-height:46px;margin-top:6px;padding:9px 12px;border:1px solid var(--mute);border-radius:8px;background:var(--bg);font-weight:400}
+input:not([type=checkbox]):not([type=radio]),select,textarea{display:block;width:100%;min-height:46px;margin-top:6px;padding:9px 12px;border:1px solid var(--edge);border-radius:8px;background:var(--bg);font-weight:400}
 .opt{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:14px;border-radius:10px;background:var(--soft);cursor:pointer}
-.opt:has([type=radio]:checked){outline:2px solid var(--red)}
-.opt span{display:block;font-weight:400;color:var(--mute);font-size:15px}
-.opt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--btn)}
-.sub{color:var(--mute);font-size:15px}
+.opt:has([type=radio]:checked){outline:2px solid var(--deep)}
+.opt span{display:block;font-weight:400;font-size:15px}
+.opt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--deep)}
+.sub{font-size:15px}
 .item{padding:20px 0;border-top:1px solid var(--line);display:grid;gap:12px}
 .item:last-child{border-bottom:1px solid var(--line)}
 .row{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center}
-.big{font:600 44px/1 "Ibarra Real Nova",Georgia,serif;color:var(--red)}
+.big{font:600 44px/1 "Atkinson Hyperlegible Next",Verdana,sans-serif}
 .split{display:flex;height:34px;border-radius:6px;overflow:hidden;font-size:14px;font-weight:500}
 .split i{font-style:normal;display:grid;place-items:center;overflow:hidden}
-.split i:nth-child(1){background:var(--btn);color:#fff}.split i:nth-child(2){background:var(--straw);color:#2a0a10}.split i:nth-child(3){background:light-dark(#dba9b0,#8d5560);color:light-dark(#2a0a10,#fff)}
-.keys{font-size:14px;color:var(--mute);margin-top:5px}
-.warn{background:var(--straw);color:#2a0a10;padding:3px 10px;border-radius:5px;font-size:14px;font-weight:500}
+.split i:nth-child(1){background:var(--btn)}.split i:nth-child(2){background:#dcebf2}.split i:nth-child(3){background:#e6e6e6}
+.keys{font-size:14px;margin-top:5px}
+.warn{border:1px solid var(--ink);padding:3px 10px;border-radius:5px;font-size:14px;font-weight:500}
 .tools{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:22px 0}
 .tools label{flex:0 1 200px}
 .rules{background:var(--soft)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,60px)}
 .two ul{padding-left:20px;margin:14px 0 0}.two li{margin-bottom:10px;max-width:62ch}
 dialog{width:min(560px,calc(100vw - 32px));border:0;border-radius:14px;padding:26px;background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:#2a0a10b0}
+dialog::backdrop{background:#1118}
 #say{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:10px}
 #say:empty{display:none}
 @media(max-width:820px){.cols,.two{grid-template-columns:minmax(0,1fr)}}
@@ -76,12 +75,12 @@ dialog::backdrop{background:#2a0a10b0}
 </head>
 <body>
 <div class="demo">Demo only. Every person, organization, sample and price here is made up. Don't enter real health information.</div>
-<header class="band top"><div class="in">
-  <div class="bar"><div class="brand">Throughline</div><nav class="tabs" id="tabs" aria-label="View as"></nav></div>
-  <h1>Your blood has a price. You should get a share.</h1>
+<header><div class="band nav"><div class="in bar"><div class="brand"><img src="logo.svg" alt="Throughline"></div><nav class="tabs" id="tabs" aria-label="View as"></nav></div></div>
+<div class="band top"><div class="in">
+  <h1>Give blood. Get paid. See where it goes.</h1>
   <p>Follow one contribution from the person who gave it, through testing, to whoever receives it.</p>
   <section class="trace" id="trace" aria-live="polite"></section>
-</div></header>
+</div></div></header>
 <main class="band"><div class="in" id="view"></div></main>
 <section class="band rules"><div class="in two">
   <div><h2>Rules built into this demo</h2><ul>
@@ -142,7 +141,7 @@ const track=i=>`<button data-track="${i.id}" aria-label="Follow ${i.id}">Follow<
 
 function trace(){
   const i=find(S.sel)||S.items[0],k=KIND[i.kind];
-  $('#trace').innerHTML=`<div><h3>${esc(title(i))} <span style="font:400 16px Rubik,sans-serif">${i.id}</span></h3><span>${i.end?i.end+'. ':''}${paid(i)?`Provider paid ${usd(k.split[0])}`:i.end?'No payment due':`Provider will be paid ${usd(k.split[0])}`}</span></div>
+  $('#trace').innerHTML=`<div><h3>${esc(title(i))} <span style="font:400 16px Atkinson Hyperlegible Next,sans-serif">${i.id}</span></h3><span>${i.end?i.end+'. ':''}${paid(i)?`Provider paid ${usd(k.split[0])}`:i.end?'No payment due':`Provider will be paid ${usd(k.split[0])}`}</span></div>
   <ol class="tube">${k.stages.map((s,n)=>`<li class="${n<=i.stage?'on':''} ${n===i.stage?'now':''}"${n===i.stage?' aria-current="step"':''}>${s}</li>`).join('')}</ol>`;
 }
 function provider(){
